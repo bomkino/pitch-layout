@@ -1,0 +1,17 @@
+{
+  "name": "pitch-layout",
+  "owner": {
+    "name": "bomkino"
+  },
+  "metadata": {
+    "description": "Cinematic layout skills for pitch decks and pitch websites, CC0.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "pitch-layout",
+      "source": "./",
+      "description": "Cinematic layout skills for pitch decks and pitch websites: grid, held line, type voice, picture frames, poster-series pacing and a render-and-look pass."
+    }
+  ]
+}

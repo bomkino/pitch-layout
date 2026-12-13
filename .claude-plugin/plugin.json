@@ -1,0 +1,20 @@
+{
+  "name": "pitch-layout",
+  "version": "1.0.0",
+  "description": "Cinematic layout skills for pitch decks and pitch websites: grid, held line, type voice, picture frames, poster-series pacing and a render-and-look pass.",
+  "author": {
+    "name": "bomkino"
+  },
+  "license": "CC0-1.0",
+  "homepage": "https://github.com/bomkino/pitch-layout",
+  "repository": "https://github.com/bomkino/pitch-layout",
+  "keywords": [
+    "layout",
+    "grid",
+    "typography",
+    "slides",
+    "pitch-deck",
+    "web-design",
+    "css-grid"
+  ]
+}

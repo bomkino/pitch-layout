@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feint: a feature film</title>
+<!-- FACES: one open-licence family, by link. Self-host it before launch: references/fonts.md. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<!--
+  site-layout starter: the page every measurement in the references was taken from. Copy it, then:
+  KEEP     sections 1 to 7 of the stylesheet: reset, tokens, page grid, band base, roles, controls, stills and plates.
+  REPLACE  the voice, the grade, the constant, the inner line, every plate and every word. Delete the bands your score leaves out.
+  FEINT is a stand-in film: two fencers and a single bout. Its device lines:
+    Graphic device  the piste, a strip 14 metres long with five lines across it (struck: a film strip, a clapperboard; both fit any film)
+    What it holds   the constant: every band opens on the piste seen from above, its lines as ticks at 2, 5, 7, 9 and 12 of 14,
+                    and the band's title hangs one line under it. The held line: the strip, 64.4% down every frame (the foot of
+                    row 8 on the deck's grid); titles stand on it, small type hangs under it. Edges: the wide margin and column 11.
+    What it decides the mark (five ticks on a rule) and the crop (the strip on the held line, under one lamp). It counts nothing.
+    Grade           hall dark (the lights down), strip steel (the piste under the lamp), lamp red (the touch, and the one action)
+    Voice           one family; titles, figures, Display and Hero at one weight; only the size changes
+  System line       piste rule, title one line under · held line 64.4% · margin, column 11 · Newsreader 600 · hall dark, strip steel · B1, B4, B5
+-->
+<style>
+/* 1 Reset. Every margin is zero, so all vertical space is a gap counted in --line. */
+*, *::before, *::after { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+img, picture, video, svg { display: block; max-inline-size: 100%; block-size: auto }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+:where(h1, h2, h3, p, li, dt, dd, figcaption, blockquote) { min-inline-size: 0; overflow-wrap: break-word }
+h1, h2, h3, blockquote { text-wrap: balance }
+p, li, dd, figcaption { text-wrap: pretty }
+
+/* 2 Tokens. Grid and type are the skill's; voice and grade are this film's. */
+:root {
+  --edge: clamp(0.75rem, 3.106vi, 5rem); --gutter: clamp(0.5rem, 0.621vi, 1rem);   /* the deck's shares: 80 and 16 of 2576. Outer margin = edge + gutter */
+  --small:   0.875rem;
+  --body:    clamp(1.0625rem, 1rem + 0.2778vi, 1.25rem);
+  --lead:    clamp(1.53rem, 1.2996rem + 1.0239vi, 2.2211rem);
+  --title:   clamp(2.6438rem, 1.7715rem + 3.8771vi, 5.2609rem);
+  --display: clamp(3.8071rem, 1.9602rem + 8.2088vi, 9.3481rem);
+  --hero:    clamp(6rem, 3rem + 13.3333vi, 15rem);
+  --line:    round(calc(var(--body) * 1.5), 2px);                                  /* the rhythm unit: one body line, a whole even px */
+  --section: clamp(calc(var(--line) * 3), 1.5rem + 15vi, calc(var(--line) * 8));   /* between bands: three lines on a phone, eight at 1440 */
+  --measure: 28em;                                                                 /* counted for this face: 67 to 70 characters a line */
+  --held:    64.44%;                                                               /* the held line: the foot of row 8 on the deck's 12 rows */
+  /* VOICE: one family. Text at 400; every title, figure, Display and Hero at one weight. */
+  --text-face: "Newsreader", "Times New Roman", Times, serif;   /* the serif of the fencing manuals on the master's shelf; the fallback sets the same width */
+  --display-face: var(--text-face); --display-weight: 600;
+  /* GRADE: sampled from the film's own light, each with its source. */
+  --ground: #0a0e14;    /* hall dark: the lights down, before the bout */
+  --ink: #edf1f4;       /* jacket white */
+  --ground-2: #d3dbe1;  /* strip steel: the piste under the lamp */
+  --ink-2: #0a0e14;
+  --accent: #ff4b3a;    /* lamp red. One job: the touch, and the one action */
+  --on-accent: #0a0e14;
+}
+body { background: var(--ground); color: var(--ink); font-family: var(--text-face); font-size: var(--body); line-height: 1.5; font-synthesis: none }
+
+/* 3 Page grid: 6 columns, 12 from 45em, 24 from 75em. Margins are tracks, so a full bleed is a span. */
+.page { display: grid; column-gap: var(--gutter); max-inline-size: 120rem; margin-inline: auto;
+  grid-template-columns: [full-start] var(--edge)
+    [wide-start content-start] repeat(6, [col] minmax(0, 1fr))
+    [content-end wide-end] var(--edge) [full-end] }
+@media (min-width: 45em) { .page { grid-template-columns: [full-start] var(--edge)
+    [wide-start] repeat(2, [col] minmax(0, 1fr))
+    [content-start] repeat(8, [col] minmax(0, 1fr))
+    [content-end] repeat(2, [col] minmax(0, 1fr)) [wide-end] var(--edge) [full-end] } }
+@media (min-width: 75em) { .page { grid-template-columns: [full-start] var(--edge)
+    [wide-start] repeat(4, [col] minmax(0, 1fr))
+    [content-start] repeat(12, [col] minmax(0, 1fr))
+    [content-end] repeat(1, [col] minmax(0, 1fr))
+    [aside-start] repeat(7, [col] minmax(0, 1fr)) [aside-end wide-end] var(--edge) [full-end] } }
+.page > * { grid-column: content; min-inline-size: 0 }
+.page > .full, .page > .band { grid-column: full }
+
+/* 4 Band base. Every construction sits in a band; the band carries the ground, the gaps and the constant. */
+.band { display: grid; grid-template-columns: subgrid; row-gap: var(--line); padding-block: calc(var(--section) / 2);
+  background: var(--bg, var(--ground)); color: var(--on, var(--ink)) }
+.band > * { grid-column: content; min-inline-size: 0 }
+.band > .wide, .band > h2, .band::before { grid-column: wide }
+.band > .full { grid-column: full }
+.band > .text { grid-column: wide }                                         /* the page's text column: 9 columns from the wide margin */
+@media (min-width: 75em) { .band > .text { grid-column: wide-start / span 9 } }
+.band.alt { --bg: var(--ground-2); --on: var(--ink-2) }                      /* the second ground: a chapter */
+.band::before { content: ""; block-size: 0.75rem; --tick: linear-gradient(currentColor 0 0);   /* THE CONSTANT: the piste and its five lines */
+  background: var(--tick) 0 100% / 100% 1px, var(--tick) 14.2857% 0 / 1px 100%, var(--tick) 35.7143% 0 / 1px 100%, var(--tick) 50% 0 / 1px 100%,
+    var(--tick) 64.2857% 0 / 1px 100%, var(--tick) 85.7143% 0 / 1px 100%; background-repeat: no-repeat }
+.slot { container-type: inline-size }                                       /* wrapper for a component reused at several widths */
+
+/* 5 Roles: the type table. A title is a Lead in the display weight until it takes a larger role. */
+h1, h2, h3, .title, .display, .hero, .figure b, .control, .play { font-family: var(--display-face); font-weight: var(--display-weight) }
+h1, h2, h3 { font-size: var(--lead); line-height: 1.25 }
+.small   { font-size: var(--small);   line-height: 1.4 }
+.lead    { font-size: var(--lead);    line-height: 1.25 }
+.title   { font-size: var(--title);   line-height: 1.05; text-box: trim-both cap alphabetic }
+.display { font-size: var(--display); line-height: 0.95; letter-spacing: -0.02em; text-box: trim-both cap alphabetic }
+.hero    { font-size: var(--hero);    line-height: 0.9;  letter-spacing: -0.02em; text-box: trim-both cap alphabetic }
+.caps    { text-transform: uppercase; letter-spacing: 0.06em }
+.flow > * + * { margin-block-start: var(--line) }
+.flow > * { max-inline-size: var(--measure) }
+
+/* 6 Controls: one solid rectangle for the action, with a drawn arrow; the ring takes the band's text colour. */
+.control { display: inline-flex; align-items: center; place-self: start; min-block-size: 44px; padding-inline: var(--line);
+  background: var(--accent); color: var(--on-accent); text-decoration: none }
+.arrow { flex: none; display: inline-block; inline-size: 1em; block-size: 0.5em; margin-inline-start: 0.4em; overflow: visible;   /* the arrow is drawn, so no face has to supply the glyph */
+  fill: none; stroke: currentColor; stroke-width: 2 }
+:is(a, button):focus-visible { outline: 3px solid var(--on, var(--ink)); outline-offset: 3px }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--line); font-size: var(--small); line-height: 1.4 }
+.masthead a { display: inline-flex; align-items: center; min-block-size: 44px; color: inherit; text-decoration: none }
+.masthead a:last-child { margin-inline-start: auto }                         /* the action: the fourth link, at the far end */
+
+/* 7 Stills. A still is a picture with a reserved ratio, a focal point and one caption position.
+     <figure class="still" style="--ar: 2.39; --focal: 62% 40%"><img src width height alt><figcaption>…</figcaption></figure> */
+.still > :is(img, .plate) { inline-size: 100%; aspect-ratio: var(--ar, 1.5) }
+.still > img, .scope__frame img { object-fit: cover; object-position: var(--focal, 50% 50%) }
+.still > figcaption { margin-block-start: calc(var(--line) / 2); max-inline-size: 26em; font-size: var(--small); line-height: 1.4 }
+:is(.scope__frame, .board__grid > .still) > :is(img, picture, .plate), .scope__frame > picture > img {
+  position: absolute; inset: 0; inline-size: 100%; block-size: 100%; aspect-ratio: auto }
+
+/* No still yet: a plate, lit like a frame. The grade in three stops, one key light, the held line, a subject at true scale, grain.
+     <div class="plate" role="img" aria-label="the shot, in a line" style="--key: 70%"><svg viewBox="0 0 160 100" style="right: 11%"><use href="#fencer"/></svg></div> */
+.plate { position: relative; display: block; overflow: clip; background-color: #05070a; background-image:
+    radial-gradient(ellipse at 50% 40%, #0000 50%, #000b),                                                                               /* lens fall-off */
+    linear-gradient(#0000 var(--held), var(--strip, #9aa8b4) 0 calc(var(--held) + 3%), #0000 0),                                          /* the held line: the strip under the lamp */
+    radial-gradient(ellipse 44% 16% at var(--key, 50%) calc(var(--held) + 2%), color-mix(in srgb, var(--light, #dfe9f2) 46%, #0000), #0000),   /* the key's pool on the floor */
+    radial-gradient(ellipse 26% 78% at var(--key, 50%) -14%, color-mix(in srgb, var(--light, #dfe9f2) 30%, #0000), #0000 72%),                 /* the key: one lamp overhead */
+    linear-gradient(var(--grade, #070a0f, #101a25 62%, #06090d)) }                                                                        /* the grade */
+.plate::after { content: ""; position: absolute; inset: 0; opacity: 0.05; pointer-events: none;                                           /* grain: noise at 5% */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E") }
+.plate > svg { position: absolute; inset-block-end: calc(97.5% - var(--held)); block-size: var(--h, 34%); inline-size: auto; max-inline-size: none; overflow: visible }   /* subjects stand on the strip */
+
+/* 8 Bands */
+/* B1 Scope frame: 2.39:1 on the page's 24 columns at wide widths, a 4:5 crop on a phone. The ratio is a floor: the two rows grow with their text.
+     .scope__frame holds the picture, then .scope__title (it stands on the held line) and .scope__copy (it hangs under it). */
+.scope { container: scope / inline-size; --on: var(--ink); color: var(--on); background: var(--ground) }
+.scope__frame { position: relative; display: grid; overflow: clip; min-block-size: min(125cqi, 85svh); padding-inline: calc(var(--edge) + var(--gutter));
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: 64.44fr 35.56fr }                                                     /* the two rows meet on the held line */
+.scope__frame::after { content: ""; position: absolute; inset: var(--held) 0 0; pointer-events: none;                             /* scrim under the small type only */
+  background: linear-gradient(to top, rgb(0 0 0 / 0.66), rgb(0 0 0 / 0)) }
+.scope__title { grid-area: 1 / 1 / 2 / -1; align-self: end; z-index: 1 }
+.scope__copy  { grid-area: 2 / 1 / 3 / -1; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: var(--line);
+  padding-block: calc(var(--line) * 2) var(--line) }                                                                               /* two lines under the held line: room for the strip and for descenders */
+@container scope (inline-size >= 45rem) {                                                                                           /* the frame takes the page's own columns, tier by tier */
+  .scope__frame { min-block-size: min(66.667cqi, 85svh); column-gap: var(--gutter); grid-template-columns: repeat(12, minmax(0, 1fr)) }
+  .scope__copy { grid-template-columns: subgrid; padding-block-end: calc(var(--line) / 2) }
+  .scope__copy > * { grid-column: 1 / span 7 }  .scope__copy > .control { grid-column: 8 / -1 }
+}
+@container scope (inline-size >= 60rem) { .scope__frame { min-block-size: 41.9255cqi } }                                           /* 1080 ÷ 2576 */
+@container scope (inline-size >= 75rem) {
+  .scope__frame { grid-template-columns: repeat(24, minmax(0, 1fr)) }
+  .scope__copy > * { grid-column: 1 / span 9 }  .scope__copy > .control { grid-column: 11 / -1 }
+}
+.open { padding-block-start: var(--line); row-gap: calc(var(--line) / 2) }                                                         /* the page opener: constant, navigation, frame */
+
+/* B4 Unequal split: two children. The first takes 9 columns, one stays empty, the second takes 14 and starts on the inner line. */
+.split { display: grid; grid-template-columns: subgrid; row-gap: var(--line); align-items: start }
+.split > * { grid-column: 1 / -1; min-inline-size: 0 }
+:is(.split, .board__grid > .text) > p:first-child, :is(.split, .bleed) > .flow > :first-child { text-box: trim-start cap alphabetic }   /* cap top level with the picture's top */
+@media (min-width: 75em) {
+  .split > * { grid-row: 1 }
+  .split > :first-child { grid-column: 1 / span var(--t, 9) }
+  .split > :last-child  { grid-column: span var(--m, 14) / -1 }
+  .split--flip > :first-child { grid-column: span var(--t, 9) / -1 }
+  .split--flip > :last-child  { grid-column: 1 / span var(--m, 14) }
+}
+
+/* B5 One-sided bleed: the split, with the picture running off the page. Children of the band: .text, then .still. */
+.bleed > .still { grid-column: content-start / full-end }
+@media (min-width: 75em) { .bleed > .still { grid-column: col 11 / full-end } }
+
+/* B6 Board: 12 square modules across, each two page columns. One lead tile, supports, one text tile, one empty module. */
+.board { container: board / inline-size }
+.board__grid { display: grid; gap: var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.board__grid > * { min-inline-size: 0; grid-column: span var(--cn, 1) }
+.board__grid > .still { position: relative; aspect-ratio: var(--ar, 1) }
+.board__grid > .text { grid-column: 1 / -1; padding-block-end: var(--line) }  .board__grid > .empty { display: none }
+@container board (inline-size >= 40rem) {
+  .board__grid { --m: calc((100cqi - 11 * var(--gutter)) / 12); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(var(--m), auto) }
+  .board__grid > *, .board__grid > .text { grid-column: span var(--c, 3); grid-row: span var(--r, 2) }
+  .board__grid > .still { aspect-ratio: auto }  .board__grid > .empty { display: block }
+}
+
+/* B7 Axis list: roles end beside the inner line, names start on it. */
+.axis { display: grid; grid-template-columns: subgrid; row-gap: var(--line); font-variant-numeric: tabular-nums lining-nums }
+.axis > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline }
+.axis dt { grid-column: 1 / -1; font-size: var(--small); line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase }
+.axis dd { grid-column: 1 / -1; overflow-wrap: anywhere }
+@media (min-width: 45em) { .axis dt { grid-column: 1 / span 4; padding-inline-end: 1rem; text-align: end }  .axis dd { grid-column: 5 / -1 } }
+@media (min-width: 75em) { .axis dt { grid-column: 1 / span 10 }  .axis dd { grid-column: 11 / span 9 } }
+
+/* B10 Figures: on one baseline; they start on the margin, the inner line and the aside line. */
+.figures { display: grid; grid-template-columns: subgrid; row-gap: var(--line); align-items: baseline }
+.figures > * { grid-column: 1 / -1 }
+.figure b { display: block; font-size: var(--title); line-height: 1.05; font-variant-numeric: lining-nums }
+.figure span { font-size: var(--small); line-height: 1.4 }
+@media (min-width: 45em) { .figures > * { grid-column: span 4 } }
+@media (min-width: 75em) { .figures > * { grid-column: 18 / span 7 }  .figures > :first-child { grid-column: 1 / span 9 }  .figures > :nth-child(2) { grid-column: 11 / span 7 } }
+
+/* B11 Action: its own ground, one control, the contact in plain text. */
+.action { --bg: var(--accent); --on: var(--on-accent) }
+.action .control { background: var(--on-accent); color: var(--accent) }
+
+/* B12 Trailer: a scope frame as the poster, one play control under the held line. The player loads on the click. */
+.play { justify-self: start; display: inline-flex; align-items: center; gap: calc(var(--line) / 2); min-block-size: 44px; text-align: start }
+.play svg { flex: none; inline-size: 2.75rem }  .play small { font-family: var(--text-face); font-weight: 400; font-size: var(--small) }
+.trailer > video { inline-size: 100%; aspect-ratio: var(--ar, 2.39); background: #000 }
+
+/* 9 Motion: one frame moves and the page is complete without it. Scale, opacity or clip-path only, inside both guards. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .scope__frame > :is(img, picture, .plate) { animation: push linear both; animation-timeline: view(); animation-range: exit }
+} }
+@keyframes push { to { scale: 1.08 } }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- B1 Scope frame as the page opener: the constant, four links, then the frame. The title stands on the held line at Hero size;
+       the line that says what this is and the action hang under it. -->
+  <header class="band open">
+    <nav class="masthead wide" aria-label="Sections">
+      <a href="#story">Story</a> <a href="#trailer">Trailer</a> <a href="#people">People</a> <a href="#contact">Request the script<svg class="arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></a>
+    </nav>
+    <div class="scope full">
+      <div class="scope__frame">
+        <div class="plate" role="img" aria-label="Wide: the hall with the lights down. One fencer salutes at the end of an empty strip, under the lamp." style="--key: 70%">
+          <svg viewBox="0 0 40 100" style="--h: min(36%, 24cqi); right: 8%"><use href="#salute"/></svg>
+        </div>
+        <h1 class="scope__title hero">Feint</h1>   <!-- a film with a logo: an inline <svg role="img" aria-label="Feint"> here, inline-size: 100% -->
+        <div class="scope__copy">
+          <p class="lead">A feature film about two fencers and a single bout.</p>
+          <a class="control" href="#contact">Request the script<svg class="arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- B3 Statement: the page's one Display block, alone on its ground, broken by phrase. An event band carries its event in place of the quiet title. -->
+  <section class="band">
+    <h2 class="display">Fourteen metres.<br>Nine minutes.<br>One touch.</h2>
+  </section>
+
+  <!-- B4 Unequal split. A quiet band: constant, title, text on 9 columns, picture from the inner line, caption under its left edge. -->
+  <section class="band alt" id="story">
+    <h2>The story</h2>
+    <div class="split wide">
+      <div class="flow">
+        <p class="lead">Mara Lindqvist has fenced on the same strip for twenty years. She has one final left in her.</p>
+        <p>Across from her stands Ines Okafor, nineteen, who learned every move she has by watching Mara. The film runs for the length of their bout: three periods, nine minutes, told from both ends of the piste.</p>
+      </div>
+      <figure class="still" style="--ar: 16 / 9">
+        <div class="plate" role="img" aria-label="Close: Mara, masked, lit from above. The strip is out of focus behind her." style="--key: 58%; --strip: #4d5a66">
+          <svg viewBox="0 0 100 100" style="--h: 90%; bottom: 0; left: 36%"><use href="#masked"/></svg>
+        </div>
+        <figcaption>Mara, masked, a minute before the call.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- B5 One-sided bleed: the same two edges; the picture leaves the page. -->
+  <section class="band alt bleed">
+    <h2>The hall</h2>
+    <div class="text flow">
+      <p>One location: a fencing hall from the 1960s, shot at night over five weeks. One lamp hangs over the strip, and everything outside its light stays dark.</p>
+      <p>Every frame holds the strip on the same line, so a cut between the two fencers reads as one move.</p>
+    </div>
+    <figure class="still" style="--ar: 2.39">
+      <div class="plate" role="img" aria-label="Extreme wide: the empty hall. Ines alone on the strip, en garde against nobody, small under the lamp." style="--key: 34%">
+        <svg viewBox="0 0 160 100" style="--h: 24%; left: 24%"><use href="#fencer"/></svg>
+      </div>
+      <figcaption>The hall with the lights down.</figcaption>
+    </figure>
+  </section>
+
+  <!-- B6 Board: the text tile first, the lead tile from the inner line, supports, one empty module. -->
+  <section class="band">
+    <h2>The look</h2>
+    <div class="board wide">
+      <div class="board__grid">
+        <div class="text" style="--c: 5; --r: 2"><p class="lead">One lamp over the strip. White jackets, steel, and a single red light when a touch lands.</p></div>
+        <figure class="still" style="--c: 7; --r: 4; --ar: 16 / 9; --cn: 2">
+          <div class="plate" role="img" aria-label="Close: two blades crossed over the strip, lit from above." style="--key: 50%; --strip: #4d5a66"><svg viewBox="0 0 160 90" style="--h: 100%; bottom: 0; left: 0; inline-size: 100%" preserveAspectRatio="none"><use href="#blades"/></svg></div>
+        </figure>
+        <figure class="still" style="--c: 3; --r: 2; --ar: 3 / 2; --cn: 2">
+          <div class="plate" role="img" aria-label="Detail: six foils in the rack, guards level with the strip." style="--key: 30%"><svg viewBox="0 0 120 100" style="--h: 96%; bottom: 0; left: 22%"><use href="#rack"/></svg></div>
+        </figure>
+        <div class="empty" style="--c: 2; --r: 2"></div>
+        <figure class="still" style="--c: 5; --r: 2; --ar: 2.39; --cn: 2">
+          <div class="plate" role="img" aria-label="Wide: both fencers at the ends of the strip, before the call." style="--key: 50%">
+            <svg viewBox="0 0 160 100" style="--h: 30%; left: 8%"><use href="#fencer"/></svg><svg viewBox="0 0 160 100" style="--h: 30%; right: 8%; transform: scaleX(-1)"><use href="#fencer"/></svg>
+          </div>
+        </figure>
+        <figure class="still" style="--c: 4; --r: 2; --ar: 1">
+          <div class="plate" role="img" aria-label="Mid: Ines en garde, alone on the strip." style="--key: 40%"><svg viewBox="0 0 160 100" style="--h: 54%; left: 14%"><use href="#fencer"/></svg></div>
+        </figure>
+        <figure class="still" style="--c: 3; --r: 2; --ar: 1">
+          <div class="plate" role="img" aria-label="Detail: a mask left on the strip after the bout." style="--key: 56%"><svg viewBox="0 0 60 100" style="--h: 38%; left: 40%"><use href="#mask"/></svg></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- B12 Trailer: a scope frame as the poster, with the play control under the held line. Put the film's file in data-src. -->
+  <section class="band" id="trailer">
+    <h2>The trailer</h2>
+    <figure class="scope full trailer" data-src="">
+      <div class="scope__frame">
+        <div class="plate" role="img" aria-label="Wide: both fencers en garde at the centre of the strip, blades almost touching, the lamp red above the left end." style="--key: 50%">
+          <svg viewBox="0 0 160 100" style="right: 49.5%"><use href="#fencer"/></svg><svg viewBox="0 0 160 100" style="left: 49.5%; transform: scaleX(-1)"><use href="#fencer"/></svg>
+          <svg viewBox="0 0 20 20" style="--h: 4%; left: 14%; bottom: 80%"><use href="#lamp"/></svg>
+        </div>
+        <div class="scope__copy">
+          <button class="play" type="button">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 9 36 22 14 35Z" fill="currentColor"/></svg>
+            <span>Play the trailer <small>2 min 10</small></span>
+          </button>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- B7 Axis list as credits: roles end beside the inner line, names start on it. -->
+  <section class="band" id="people">
+    <h2>The people</h2>
+    <dl class="axis wide">
+      <div><dt>Written and directed by</dt><dd>Hye-jin Park</dd></div>
+      <div><dt>Produced by</dt><dd>Daniel Okafor</dd></div>
+      <div><dt>Director of photography</dt><dd>Luca Ferrante</dd></div>
+      <div><dt>Editor</dt><dd>Amara Diallo</dd></div>
+      <div><dt>Fencing master</dt><dd>Tomás Reyes</dd></div>
+      <div><dt>Mara</dt><dd>Renate Kohl</dd></div>
+      <div><dt>Ines</dt><dd>Adaeze Bello</dd></div>
+    </dl>
+  </section>
+
+  <!-- B10 Figures: three numbers on one baseline, then one sentence in the text column. -->
+  <section class="band alt">
+    <h2>The plan</h2>
+    <div class="figures wide">
+      <p class="figure"><b>€2.4m</b><span>budget, 60% in place</span></p>
+      <p class="figure"><b>96</b><span>minutes</span></p>
+      <p class="figure"><b>31</b><span>shooting days, autumn 2027</span></p>
+    </div>
+    <div class="text flow"><p>One location and a crew of twenty-six: the budget goes on time on the strip, with both actors training for five months before the shoot.</p></div>
+  </section>
+
+  <!-- B11 Action as the end card: the bleed again, on the accent ground, with the last frame. One control; the contact in plain text. -->
+  <section class="band action bleed" id="contact">
+    <h2>Read the script</h2>
+    <div class="text flow">
+      <p class="lead">The script, the budget top sheet and the director’s statement go out on request.</p>
+      <p><a class="control" href="mailto:daniel@feint.example">Request the script<svg class="arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></a></p>
+      <p class="small">Daniel Okafor, producer<br>daniel@feint.example</p>
+    </div>
+    <figure class="still" style="--ar: 16 / 9">
+      <div class="plate" role="img" aria-label="Wide: the strip, empty. The scoring lamp is lit red at its far end." style="--key: 30%"><svg viewBox="0 0 20 20" style="--h: 12%; right: 12%; bottom: 44%"><use href="#lamp"/></svg></div>
+    </figure>
+  </section>
+
+</main>
+
+<!-- Plate subjects, drawn once. Lit from above: light at the head, shadow at the feet. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+  <linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#f4f7f9"/><stop offset="0.5" stop-color="#b3bec8"/><stop offset="1" stop-color="#465260"/></linearGradient>
+  <pattern id="mesh" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><path d="M0 .8H1.6M.8 0V1.6" stroke="#0a0e14" stroke-width=".5"/></pattern>
+  <path id="oval" d="M30 5C45 5 53 22 53 42S44 77 30 77 7 62 7 42 15 5 30 5Z"/>
+  <symbol id="fencer" viewBox="0 0 160 100"><g fill="url(#lit)" stroke="url(#lit)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="none"><ellipse cx="58" cy="11.5" rx="5.6" ry="7.4"/><path d="M53.5 16H63L64.5 22H51ZM50 21.5 64.5 20.5C66.5 29 65.5 38 63.5 46L65 53.5 49 55.5 51 46C49 38 49 29 50 21.5ZM55 50.5 65 50 81 63.5 75 70ZM74 65.5 81 64.5 79.5 92H73.5ZM73.5 90.5H80L91 95.5V97.5H73.5ZM49 52 59 54.5 45.5 71.5 38 66.5ZM38 66.5 45.5 70.5 37.5 93 31.5 91ZM24.5 94.5 38 91.5V97.5H24.5Z"/><circle cx="93" cy="28.8" r="3"/></g>
+    <g fill="none"><path d="M63 24 77 34 92 29" stroke-width="4.6"/><path d="M51.5 24 41.5 31.5 37.5 17.5" stroke-width="4.2"/><path d="M95 28.6 155 21" stroke-width="0.9"/></g></g></symbol>
+  <symbol id="salute" viewBox="0 0 40 100" overflow="visible"><g fill="url(#lit)" stroke="url(#lit)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="none"><ellipse cx="18" cy="8.5" rx="5.2" ry="7"/><path d="M14 14H22L23 19.5H13ZM9.5 19.5H26.5L24.6 42 25.8 53H10.2L11.4 42ZM10.8 52H17.4L16.6 94H13ZM18.6 52H25.2L23 94H19.4ZM10.6 95.6 16.8 93.4V98H10.6ZM19.2 93.4 27.6 96V98H19.2Z"/></g>
+    <g fill="none"><path d="M10.4 22 8 44" stroke-width="3.4"/><path d="M25.8 22 31 32.5 31 23" stroke-width="3.4"/><path d="M31 23V-20" stroke-width="0.9"/></g></g></symbol>
+  <symbol id="mask" viewBox="0 0 60 100"><use href="#oval" fill="url(#lit)"/><use href="#oval" fill="url(#mesh)" opacity="0.5"/><use href="#oval" fill="none" stroke="#e7edf1" stroke-width="1.6"/><path d="M14 74Q30 82 46 74L55 100H5Z" fill="url(#lit)"/></symbol>
+  <symbol id="masked" viewBox="0 0 100 100"><path d="M34 52C35 60 30 63 21 66 9 70 4 81 3 100H97C96 81 91 70 79 66 70 63 65 60 66 52Z" fill="url(#lit)"/>
+    <g transform="translate(26 2) scale(0.8)"><use href="#oval" fill="url(#lit)"/><use href="#oval" fill="url(#mesh)" opacity="0.5"/><use href="#oval" fill="none" stroke="#e7edf1" stroke-width="1.5"/></g><path d="M37 57Q50 65 63 57L68 72Q50 80 32 72Z" fill="#c3ccd4"/></symbol>
+  <symbol id="blades" viewBox="0 0 160 90" preserveAspectRatio="none"><g fill="#dfe6ec"><path d="M-6 78 166 20V21.2L-6 80.6Z"/><path d="M166 74-6 14V15.2L166 76.6Z"/></g></symbol>
+  <symbol id="rack" viewBox="0 0 120 100"><g fill="url(#lit)" stroke="url(#lit)"><path d="M12 2V100M30 2V100M48 2V100M66 2V100M84 2V100M102 2V100" stroke-width="1.1" fill="none"/>
+    <path d="M7 60h10v5H7zM25 60h10v5H25zM43 60h10v5H43zM61 60h10v5H61zM79 60h10v5H79zM97 60h10v5H97z" stroke="none"/></g></symbol>
+  <symbol id="lamp" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" style="fill: var(--accent); opacity: 0.28"/><circle cx="10" cy="10" r="4" style="fill: var(--accent)"/></symbol>
+</defs></svg>
+
+<script>
+  // Trailer: the poster frame is the picture; the player replaces it on the click and takes the focus.
+  for (const t of document.querySelectorAll(".trailer[data-src]")) t.querySelector(".play").addEventListener("click", () => {
+    if (!t.dataset.src) return;
+    const v = Object.assign(document.createElement("video"), { src: t.dataset.src, controls: true, autoplay: true, playsInline: true });
+    t.querySelector(".scope__frame").replaceWith(v); v.focus();
+  });
+</script>
+</body>
+</html>

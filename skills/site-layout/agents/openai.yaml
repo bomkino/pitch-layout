@@ -1,0 +1,4 @@
+interface:
+  display_name: "Site layout"
+  short_description: "Editorial grid, fluid type and bands for pitch sites"
+  default_prompt: "Use $site-layout to build this pitch page and check it from 320 to 1920 px."

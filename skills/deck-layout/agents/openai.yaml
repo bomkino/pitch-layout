@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deck layout"
+  short_description: "Grid, type, frames and pacing for pitch decks"
+  default_prompt: "Use $deck-layout to lay out this deck on a grid and look at the result."

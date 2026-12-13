@@ -1,0 +1,18 @@
+# Private overlays and local output
+house.md
+.pitch-layout/
+private-terms.txt
+dist/
+out/
+check-deck/
+check-web/
+look-out/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Private reference library: scans, machine text, indexes
+*-library/
+library/
+Sources/
+*.sqlite3

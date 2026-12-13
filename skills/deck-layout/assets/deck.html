@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deck starter: cinemascope, 24 × 12</title>
+<!-- FACES: open-licence families by link. Replace both with faces that have a reason in your subject. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400&display=block">
+<!--
+  deck-layout starter. Copy this file, then:
+  KEEP     the skeleton, the role classes, the plate recipe, the print rule and the fit script.
+  REPLACE  the face, the grade, the held line, the device and every slide. KILN is a stand-in film.
+  The four slides are one system: a line held at y 696 (the foot of row 8), text from column 1,
+  one voice, one grade. The shot and the scale change; the system does not. One slide is the event.
+  Widescreen: the four changes are in SKILL.md section 4.
+-->
+<style>
+@page { size: 2576px 1080px; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+:root {
+  /* VOICE: one setting for Lead, Title and Display through the whole deck: one family, one width, one weight.
+     Here: letters with flared strokes, like marks cut into wet clay. Only the size changes. */
+  --display-face: "Marcellus", serif;
+  --display-weight: 400;
+  --text-face: "Source Sans 3", sans-serif;
+  /* GRADE: sampled from the film's own light, each with its source. */
+  --ground-1: #0d0b0a;  /* soot: the shed at night, away from the fire */
+  --ground-2: #2a3139;  /* steel: the yard at dawn, the fire out */
+  --ink: #ece5da;       /* wood ash */
+  --accent: #ff6a2b;    /* ember. One job: the held line */
+  --line-y: 696px;      /* HELD LINE: the foot of row 8 on every slide */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+html { background: #000 }
+
+/* Skeleton: 24 columns × 12 rows. A child with no placement lands on the text field, rows 2 to 11. */
+.slide { position: relative; width: 2576px; height: 1080px; overflow: hidden; break-after: page;
+  display: grid; gap: 8px 16px; print-color-adjust: exact;
+  grid-template-columns: [full-start] 80px repeat(24, [c] 84px) [c] 80px [full-end];
+  grid-template-rows:    [full-start] 56px repeat(12, [r] 72px) [r] 56px [full-end];
+  background: var(--ground-1); color: var(--ink);
+  font: 36px/48px var(--text-face); text-wrap: pretty }
+.slide > * { grid-area: r 2 / c 1 / r 12 / c 25; position: relative; min-width: 0; min-height: 0 }  /* later in the file paints on top */
+.slide > .free { grid-area: auto; position: absolute }  /* free type and marks: left and top from the canvas corner */
+
+/* Roles: one size each for the whole deck. Break every Lead, Title and Display line by phrase with <br>. */
+.label   { font-size: 24px; line-height: 32px }
+.caption { font-size: 28px; line-height: 40px }
+.body    { font-size: 36px; line-height: 48px }
+.lead    { font: var(--display-weight) 56px/64px var(--display-face); text-box: trim-both cap alphabetic }
+.title   { font: var(--display-weight) 96px/104px var(--display-face);
+  letter-spacing: -0.01em; text-box: trim-both cap alphabetic }
+.display { font: var(--display-weight) var(--d, 160px)/var(--dl, 1) var(--display-face);  /* events only */
+  letter-spacing: -0.02em; text-box: trim-both cap alphabetic; white-space: nowrap }
+.caps    { text-transform: uppercase; letter-spacing: 0.06em }
+.stand   { align-self: end }    /* last baseline on the foot of its rows */
+.anchors { grid-area: r 12 / c 1 / r 13 / c 13; align-self: end }  /* folio, device value, running name: y 1016 */
+.held    { left: 0; top: var(--line-y); width: 80px; height: 8px; background: var(--accent) }  /* the held line, marked in the margin of every slide */
+
+/* Plate: a stand-in for a picture that does not exist yet, lit like a frame.
+   Grade in three stops, split on a horizon or set line; one key light; a silhouette at true scale; grain. */
+.plate { position: relative; overflow: hidden; background:
+  radial-gradient(var(--key-size, 700px 500px) at var(--key-at, 70% 60%),
+    color-mix(in oklab, var(--key) 78%, transparent), color-mix(in oklab, var(--key) 20%, transparent) 40%, transparent 72%),
+  linear-gradient(var(--stop-1), var(--stop-2) var(--line, 64.8%), var(--stop-3) var(--line, 64.8%)) }
+.plate > svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.plate::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .045; pointer-events: none }
+.fore  { left: 0; top: 0; width: 100%; height: 100% }  /* a plate's foreground, when type sits behind the subject */
+.plate > figcaption { position: absolute; z-index: 1; left: var(--label-x, 16px); bottom: var(--label-y, 16px); color: var(--ink) }
+.bleed { grid-area: full-start / full-start / full-end / full-end; --label-x: 96px; --label-y: 64px }
+
+@media print { html { background: none } .slide { zoom: 1 !important } }
+</style>
+</head>
+<body>
+
+<!-- 1 · L · P1 title card, the event. The title stands on the held line, six rows tall, behind the ridge. -->
+<section class="slide" data-canvas
+  data-grid='{"w":2576,"h":1080,"cols":24,"rows":12,"ml":96,"mt":64,"mr":96,"mb":64,"gx":16,"gy":8}'>
+  <figure class="plate bleed" style="--stop-1: #04060c; --stop-2: #18233c; --stop-3: #030304; --key: #ff7a2e; --key-at: 74% 63%; --key-size: 640px 360px">
+    <figcaption class="label">IMG 01 — wide, night: the kiln shed on the ridge, the fire door open</figcaption>
+  </figure>
+  <h1 class="display stand" style="--d: 656px; --dl: 480px; grid-area: r 3 / c 1 / r 9 / c 25">KILN</h1>
+  <svg class="free fore" viewBox="0 0 2576 1080" aria-hidden="true">
+    <defs><filter id="p1-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+    <path d="M2300 404C2240 320 2060 292 1880 214C2080 240 2270 250 2334 396Z" fill="#3b4158" opacity=".6" filter="url(#p1-soft)"/>
+    <path d="M0 1080V664C380 646 760 686 1180 668S1880 624 2576 648V1080Z" fill="#030304"/>
+    <path d="M1800 700V596L2100 520L2400 596V700ZM2280 566V400H2318V576Z" fill="#030304"/>
+    <rect x="1888" y="628" width="44" height="72" fill="#ffc37a"/>
+    <ellipse cx="1910" cy="714" rx="320" ry="14" fill="#ff7a2e" opacity=".5" filter="url(#p1-soft)"/>
+    <!-- the subject at true scale: a wide shot, the figure a seventh of the frame's height -->
+    <path d="M1686 700V594a20 20 0 0 1 40 0V700Z" fill="#030304"/>
+    <circle cx="1706" cy="558" r="17" fill="#030304"/>
+    <path d="M1726 596V700" stroke="#ff9a52" stroke-width="3"/>
+  </svg>
+  <p class="label caps" style="grid-area: r 10 / c 1 / r 11 / c 13">A feature film · four days, one fire</p>
+  <div class="free held"></div>
+</section>
+
+<!-- 2 · M · P13 lower third. The picture is the slide; the name stands on the held line on its calm side. -->
+<section class="slide" data-canvas
+  data-grid='{"w":2576,"h":1080,"cols":24,"rows":12,"ml":96,"mt":64,"mr":96,"mb":64,"gx":16,"gy":8}'>
+  <figure class="plate bleed" style="--stop-1: #130c08; --stop-2: #261609; --stop-3: #070403; --key: #ff7a2e; --key-at: 99% 44%; --key-size: 1300px 900px">
+    <svg viewBox="0 0 2576 1080" aria-hidden="true">
+      <defs>
+        <radialGradient id="p2-rim" gradientUnits="userSpaceOnUse" cx="2760" cy="430" r="1300"><stop offset=".5" stop-color="#ffa35c"/><stop offset=".6" stop-color="#8a3d18"/><stop offset=".72" stop-color="#1c0f08"/><stop offset="1" stop-color="#050302"/></radialGradient>
+        <filter id="p2-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <g fill="#1e130b" filter="url(#p2-soft)"><ellipse cx="860" cy="610" rx="110" ry="92"/><ellipse cx="1100" cy="640" rx="70" ry="62"/><ellipse cx="1290" cy="596" rx="84" ry="106"/></g>
+      <!-- the subject at true scale: a close-up, the head half the frame's height, lit from the right -->
+      <path d="M1760 150C1930 150 2010 290 2010 430C2010 560 1950 660 1870 700V760C2060 800 2230 880 2260 1080H1290C1320 880 1480 800 1650 760V700C1570 660 1510 560 1510 430C1510 290 1590 150 1760 150Z" fill="url(#p2-rim)"/>
+    </svg>
+    <figcaption class="label">IMG 02 — close, firelight from the right: Ada at the fire door</figcaption>
+  </figure>
+  <h2 class="title stand" style="grid-area: r 7 / c 1 / r 9 / c 13">Ada Venn</h2>
+  <p class="caption" style="grid-area: r 9 / c 1 / r 10 / c 9">The potter’s daughter, home for the last firing.</p>
+  <div class="free held"></div>
+</section>
+
+<!-- 3 · Q · T1 intertitle. Words alone on a ground from the grade, standing on the held line. -->
+<section class="slide" data-canvas
+  data-grid='{"w":2576,"h":1080,"cols":24,"rows":12,"ml":96,"mt":64,"mr":96,"mb":64,"gx":16,"gy":8}'>
+  <p class="title stand" style="grid-area: r 3 / c 1 / r 9 / c 25">Four days feeding the fire.<br>One morning to find out<br>what it made of them.</p>
+  <div class="free held"></div>
+  <p class="label anchors">3 · 1,280° · KILN</p>
+</section>
+
+<!-- 4 · D · T3 lowered columns. The second ground, where the story turns. The standfirst stands on the held line; Body hangs a row below. -->
+<section class="slide" data-canvas style="background: var(--ground-2)"
+  data-grid='{"w":2576,"h":1080,"cols":24,"rows":12,"ml":96,"mt":64,"mr":96,"mb":64,"gx":16,"gy":8}'>
+  <p class="title stand" style="grid-area: r 4 / c 1 / r 9 / c 23">A potter is dying.<br>His kiln takes four days to fire,<br>and it has never been fired without him.</p>
+  <div class="free held"></div>
+  <p class="body" style="grid-area: r 10 / c 1 / r 12 / c 8">Ada comes home to help her father load the kiln one last time. She plans to stay a weekend.</p>
+  <p class="body" style="grid-area: r 10 / c 9 / r 12 / c 16">The fire keeps her the week. Nobody sleeps while it burns, and old arguments catch.</p>
+  <p class="body" style="grid-area: r 10 / c 17 / r 12 / c 24">On the fifth morning the door comes down. What is inside decides who stays.</p>
+  <p class="label anchors">4 · 96° · KILN</p>
+</section>
+
+<script>/* fit each slide to the window on screen */
+const fit = () => document.querySelectorAll('.slide').forEach(s => s.style.zoom = innerWidth / 2576);
+fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>
