@@ -37,7 +37,7 @@ const PRESETS = {
 };
 const MAX_LINES = 25;
 // The deck type table on a 1080-high canvas: role, smallest and largest size. Keep in step with the type table in
-// deck-layout/SKILL.md and with ROLES in grid.py.
+// deck-layout/references/method.md and with ROLES in grid.py.
 const TYPE = [["Label", 24, 24], ["Caption", 28, 28], ["Body", 36, 40], ["Lead", 48, 56], ["Title", 80, 112], ["Display", 160, Infinity]];
 // The site's roles by the size they reach at 1440 wide (Small 14, Body 20, Lead 36, Title 84, Display 150, Hero 240):
 // each limit is the midpoint, on a ratio scale, between two neighbours.

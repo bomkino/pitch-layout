@@ -5,15 +5,15 @@
 
 Checks: skill frontmatter (keys, name, description length), body length, every
 references/, scripts/ and assets/ pointer resolves, local markdown links resolve, shared
-copies are in sync, the tables critique.md repeats match SKILL.md, no quotation over 12
+copies are in sync, the tables critique.md repeats match references/method.md, no quotation over 12
 words in prose, JSON manifests parse, no house.md tracked, no picture, PDF, archive or
 database tracked, and no term from the local private-terms.txt appears in any tracked file.
 
 Numbers that live in more than one file are checked against each other: the four canvas
-presets (look.mjs, grid-overlay.js, grid.py); the deck type table (SKILL.md, grid.py,
-look.mjs); the deck skeleton (grid.py skeleton, SKILL.md, assets/deck.html); the site
+presets (look.mjs, grid-overlay.js, grid.py); the deck type table (references/method.md, grid.py,
+look.mjs); the deck skeleton (grid.py skeleton, references/method.md, assets/deck.html); the site
 type table (every clamp() passes fluid.py for its role, and is the one in assets/page.html);
-each construction in the SKILL.md table against its entry in constructions.md; and every
+each construction in the references/method.md table against its entry in constructions.md; and every
 grid.py, fluid.py and look.mjs command, flag and role that a document names.
 """
 import contextlib
@@ -90,6 +90,12 @@ def check_skill(skill_dir):
     lines = len(text.splitlines())
     if lines > 500:
         errors.append(f"{rel}: {lines} lines; keep the body under 500")
+    method = skill_dir / "references" / "method.md"
+    if not method.is_file():
+        errors.append(f"{rel}: missing references/method.md")
+        return
+    # Every bundled path must still resolve from the skill root.
+    body = body + "\n" + method.read_text()
     # Pointers to bundled files.
     for ref in sorted(set(re.findall(r"`((?:references|scripts|assets)/[\w./-]+)`", body))):
         target = ref.split()[0]
@@ -101,8 +107,10 @@ def check_skill(skill_dir):
         ctext = crit.read_text()
         for label, pattern in [("defaults table", r"^## \d+\. Replace the defaults"), ("type table", r"^## \d+\. Type")]:
             t = table_after(body, pattern)
-            if t and t not in ctext:
-                errors.append(f"{crit.relative_to(ROOT)}: its {label} differs from SKILL.md (copy it character for character)")
+            if not t:
+                errors.append(f"{rel}: missing {label} in references/method.md")
+            elif t not in ctext:
+                errors.append(f"{crit.relative_to(ROOT)}: its {label} differs from references/method.md (copy it character for character)")
     else:
         errors.append(f"{skill_dir.relative_to(ROOT)}/references/critique.md is missing")
 
@@ -189,11 +197,11 @@ def check_presets(grid):
 
 
 def check_deck_type(grid):
-    """The deck type table: SKILL.md is the home; grid.py and look.mjs carry copies."""
-    body = (DECK / "SKILL.md").read_text()
+    """The deck type table: references/method.md is the home; grid.py and look.mjs carry copies."""
+    body = (DECK / "references/method.md").read_text()
     table = table_after(body, r"^## \d+\. Type")
     if not table:
-        warnings.append("skills/deck-layout/SKILL.md: no type table found under a 'Type' heading; its copies were not checked")
+        warnings.append("skills/deck-layout/references/method.md: no type table found under a 'Type' heading; its copies were not checked")
         return
     doc = {}
     for row in table.splitlines():
@@ -208,30 +216,30 @@ def check_deck_type(grid):
     for name, got in (("skills/deck-layout/scripts/grid.py (RANGES, DISPLAY)", code), ("shared/look.mjs (TYPE)", look)):
         for role in sorted(set(doc) | set(got)):
             if doc.get(role) != got.get(role):
-                errors.append(f"{name}: {role} is {got.get(role)}; the type table in deck-layout/SKILL.md says {doc.get(role)}")
+                errors.append(f"{name}: {role} is {got.get(role)}; the type table in deck-layout/references/method.md says {doc.get(role)}")
     for role, (size, lead) in grid.ROLES.items():
         if not (code[role][0] <= size <= code[role][1]):
             errors.append(f"skills/deck-layout/scripts/grid.py: ROLES[{role}] size {size} is outside its own range {code[role]}")
 
 
 def check_skeleton(grid):
-    """grid.py prints the skeleton; SKILL.md shows it; assets/deck.html is built on it."""
+    """grid.py prints the skeleton; references/method.md shows it; assets/deck.html is built on it."""
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         grid.cmd_skeleton(grid.Grid(**grid.PRESETS["cinemascope"], name="cinemascope"), None)
     css = out.getvalue().split("<style>")[1].split("</style>")[0]
     rules = [squash(r) + " }" for r in re.split(r"\}\s*\n", css) if r.strip()]
-    body = (DECK / "SKILL.md").read_text()
+    body = (DECK / "references/method.md").read_text()
     shown = next((squash(b) for b in re.findall(r"```html\n(.*?)```", body, re.S) if ".slide" in b), None)
     if shown is None:
-        warnings.append("skills/deck-layout/SKILL.md: no html block with the .slide skeleton; grid.py skeleton was not checked against it")
+        warnings.append("skills/deck-layout/references/method.md: no html block with the .slide skeleton; grid.py skeleton was not checked against it")
     else:
         for rule in rules:
             if rule not in shown and rule.rstrip(" }") not in shown:
-                errors.append(f"grid.py skeleton and the skeleton in deck-layout/SKILL.md differ at: {rule[:90]}")
+                errors.append(f"grid.py skeleton and the skeleton in deck-layout/references/method.md differ at: {rule[:90]}")
         for line in out.getvalue().split("</style>")[1].splitlines():
             if "grid-area" in line and squash(line) not in shown:
-                errors.append(f"grid.py skeleton and the skeleton in deck-layout/SKILL.md differ at: {squash(line)[:90]}")
+                errors.append(f"grid.py skeleton and the skeleton in deck-layout/references/method.md differ at: {squash(line)[:90]}")
     starter = DECK / "assets" / "deck.html"
     if not starter.exists():
         warnings.append("skills/deck-layout/assets/deck.html is missing: the deck starter has not been written yet")
@@ -258,14 +266,14 @@ def check_skeleton(grid):
 
 def check_site_type(fluid):
     """Every clamp() in the site type table passes fluid.py for its role, and assets/page.html uses the same one."""
-    body = (SITE / "SKILL.md").read_text()
+    body = (SITE / "references/method.md").read_text()
     table = table_after(body, r"^## \d+\. Type")
     page = SITE / "assets" / "page.html"
     if not page.exists():
         warnings.append("skills/site-layout/assets/page.html is missing: the site starter has not been written yet")
     built = re.sub(r"\s+", "", page.read_text()) if page.exists() else None
     if not table:
-        warnings.append("skills/site-layout/SKILL.md: no type table found under a 'Type' heading; its clamps were not checked")
+        warnings.append("skills/site-layout/references/method.md: no type table found under a 'Type' heading; its clamps were not checked")
         return
     roles = {}
     for row in table.splitlines():
@@ -274,25 +282,25 @@ def check_site_type(fluid):
         if m and cells[0].lower() in fluid.LIMITS:
             roles[cells[0].lower()] = m.group(1)
     if "hero" not in roles:
-        warnings.append("skills/site-layout/SKILL.md: the type table has no Hero role")
+        warnings.append("skills/site-layout/references/method.md: the type table has no Hero role")
     for role, value in roles.items():
         try:
             r = fluid.analyse(value)
         except ValueError as e:
-            errors.append(f"skills/site-layout/SKILL.md: {role} size cannot be read ({e})")
+            errors.append(f"skills/site-layout/references/method.md: {role} size cannot be read ({e})")
             continue
         problems = list(r["problems"])
         if r["lo"] is not None and r["hi"] is not None and r["lo"] and r["hi"] / r["lo"] > fluid.LIMITS[role] + 0.005:
             problems.append(f"max / min {r['hi'] / r['lo']:.2f} is over {fluid.LIMITS[role]:g}")
         for prob in problems:
-            errors.append(f"skills/site-layout/SKILL.md: the {role} size {value} fails fluid.py ({prob})")
+            errors.append(f"skills/site-layout/references/method.md: the {role} size {value} fails fluid.py ({prob})")
         if built is not None and re.sub(r"\s+", "", value) not in built:
             warnings.append(f"skills/site-layout/assets/page.html does not use the {role} size from the type table ({value})")
 
 
 def check_constructions(grid):
-    """Each construction in the SKILL.md table has an entry of the same name in constructions.md, on the same spans."""
-    body, ref = (DECK / "SKILL.md").read_text(), DECK / "references" / "constructions.md"
+    """Each construction in the references/method.md table has an entry of the same name in constructions.md, on the same spans."""
+    body, ref = (DECK / "references/method.md").read_text(), DECK / "references" / "constructions.md"
     if not ref.exists():
         return
     text = ref.read_text()
@@ -313,16 +321,16 @@ def check_constructions(grid):
     for m in re.finditer(r"^\| ([PTE]\d+) \| ([^|]+) \|(.*)$", body, re.M):
         code, name, row = m.group(1), m.group(2).strip(), m.group(3)
         if code not in entries:
-            errors.append(f"skills/deck-layout/SKILL.md: construction {code} has no entry in references/constructions.md")
+            errors.append(f"skills/deck-layout/references/method.md: construction {code} has no entry in references/constructions.md")
             continue
         if entries[code][0] != name:
-            warnings.append(f"construction {code} is '{name}' in SKILL.md and '{entries[code][0]}' in constructions.md")
+            warnings.append(f"construction {code} is '{name}' in references/method.md and '{entries[code][0]}' in constructions.md")
         at = entries[code][1]
         entry = text[at:starts[starts.index(at) + 1]]
         numbers = {int(n) for n in re.findall(r"\b\d{2,4}\b", entry)}
         lost = sorted(t for t in given(row) - given(entry) if not as_pixels(t, grid) & numbers)
         if lost:
-            warnings.append(f"construction {code}: SKILL.md gives {', '.join(lost[:6])}{' …' if len(lost) > 6 else ''}; its entry in constructions.md does not")
+            warnings.append(f"construction {code}: references/method.md gives {', '.join(lost[:6])}{' …' if len(lost) > 6 else ''}; its entry in constructions.md does not")
 
 
 def check_commands(files, grid, fluid):

@@ -1,7 +1,7 @@
 # Type on slides
 
 Read this when copy has to be fitted to a span, when a Title or Display line is sized, turned or set on a picture, or when a slide carries figures or a table.
-Roles, sizes and the rules are in SKILL.md §5; tracking, case, emphasis and other scripts are in `type-detail.md`. This file is the arithmetic and the placement.
+Roles, sizes and the rules are in method.md §5; tracking, case, emphasis and other scripts are in `type-detail.md`. This file is the arithmetic and the placement.
 
 ## 1. What each role may carry
 
@@ -90,7 +90,7 @@ Three levels on a slide. The cue budget and its order are in `type-detail.md`; o
 
 ## 6. The held line and the hang lines
 
-The device names one line for the deck (SKILL.md §1). How to hold it:
+The device names one line for the deck (method.md §1). How to hold it:
 
 - **Stand or hang, once.** Every title in the deck stands on the line (its last baseline on it) or hangs from it (its cap-top on it). Choose one and keep it; an event's Display stands or hangs the same way.
 - **Where it sits.** A line at the lower third (the foot of r8, y 696) takes titles that stand, with Body and captions hanging from r9 or r10 under it. A line in the upper third (the top of r4, y 304) takes titles that hang. A title line on row 2 (y 144) leaves the whole field to the picture or the text (Grid Systems p. 46).
@@ -102,7 +102,7 @@ The device names one line for the deck (SKILL.md §1). How to hold it:
 
 ## 7. Type on pictures
 
-Contrast figures are in SKILL.md §6. Measure against the worst pixel under the text: the lightest for light type, the darkest for dark. Take the first of these that works:
+Contrast figures are in method.md §6. Measure against the worst pixel under the text: the lightest for light type, the darkest for dark. Take the first of these that works:
 
 1. **A calm region** larger than the text block by a row above and below and a column each side. Re-crop or mirror the picture to make one.
 2. **A found surface** inside the picture, a wall, a sky, a table top, with the type aligned to its edge (Pioneer p. 137).

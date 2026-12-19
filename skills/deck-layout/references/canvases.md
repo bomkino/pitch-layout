@@ -1,7 +1,7 @@
 # Canvases, density and export
 
 Read this when the brief names a canvas other than cinemascope or widescreen, when a deck moves from one canvas to another, or when it leaves HTML for a design tool, a slide tool or a PDF.
-The two main grids are in SKILL.md §4; this file adds the other presets, how to derive a grid, how large the type is where the deck is seen, and the export numbers.
+The two main grids are in method.md §4; this file adds the other presets, how to derive a grid, how large the type is where the deck is seen, and the export numbers.
 
 ## Presets
 
@@ -47,7 +47,7 @@ Gutters (16 / 8), rows (72 on an 80 pitch, row n at y = 64 + 80(n − 1)) and th
 
 ## How large the type is where the deck is seen
 
-A slide is fitted to the width of its screen. On a 16:9 screen a cinemascope slide is scaled by 1920 ÷ 2576 = 0.745, with 137 px bars above and below: it shows 25% smaller than a widescreen slide set in the same pixel sizes. The floors in SKILL.md already allow for that: Label at 24 on cinemascope reads as 18 does on widescreen.
+A slide is fitted to the width of its screen. On a 16:9 screen a cinemascope slide is scaled by 1920 ÷ 2576 = 0.745, with 137 px bars above and below: it shows 25% smaller than a widescreen slide set in the same pixel sizes. The floors in method.md already allow for that: Label at 24 on cinemascope reads as 18 does on widescreen.
 
 | Role | Cinemascope on a full 16:9 screen | On a 1512-wide laptop: cinemascope / widescreen | In a 1280-wide call window: cinemascope / widescreen |
 |---|---|---|---|
@@ -58,7 +58,7 @@ A slide is fitted to the width of its screen. On a 16:9 screen a cinemascope sli
 | Title 96 | 72 | 56 / 76 | 48 / 64 |
 
 - **Presented on a call:** set every sentence in Body or larger. Caption shows at 14 px there, which carries a label or a credit and nothing longer.
-- **Sent to be read on a laptop:** SKILL.md §5 allows Body at 28 / 40. On cinemascope that shows at 16 px, so keep 36 wherever the copy allows.
+- **Sent to be read on a laptop:** method.md §5 allows Body at 28 / 40. On cinemascope that shows at 16 px, so keep 36 wherever the copy allows.
 - **Read on a phone:** a whole cinemascope slide fitted to an upright phone shows Body at 5 px. A deck that will be read on phones gets a square or upright edition of its own; a fitted slide proves nothing about reading.
 
 ## Export

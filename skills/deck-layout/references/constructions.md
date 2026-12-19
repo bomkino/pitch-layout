@@ -1,9 +1,9 @@
 # Constructions
 
-Read an entry the first time you build its slide. Read the file when the score needs a construction that the table in SKILL.md §3 lacks, or when a deck runs past twelve slides.
+Read an entry the first time you build its slide. Read the file when the score needs a construction that the table in method.md §3 lacks, or when a deck runs past twelve slides.
 It holds all 35 constructions with pixels and copy capacity on both canvases, the rules for events, and the five ways to break the grid.
 
-Spans are columns (c) and rows (r); the formulas are in SKILL.md §4. Characters a line come from the fit rule in SKILL.md §5, rounded down; words are characters ÷ 6. Any construction may be mirrored: *left edge through cN* becomes *c(25 − N) to the right edge*, the same pixels. For any other span run `scripts/grid.py span c18+7 r4+6`; for copy, `scripts/grid.py copyfit c18+7 r4+6 --role body`, with `--size` and `--leading` for any other size. Moving a construction to a third canvas: `canvases.md`.
+Spans are columns (c) and rows (r); the formulas are in method.md §4. Characters a line come from the fit rule in method.md §5, rounded down; words are characters ÷ 6. Any construction may be mirrored: *left edge through cN* becomes *c(25 − N) to the right edge*, the same pixels. For any other span run `scripts/grid.py span c18+7 r4+6`; for copy, `scripts/grid.py copyfit c18+7 r4+6 --role body`, with `--size` and `--leading` for any other size. Moving a construction to a third canvas: `canvases.md`.
 
 **How to use them.** Two or three constructions carry a deck. Shift their rows so every title stands on or hangs from the deck's held line; the rows given here are the defaults for a line at the foot of row 8 (y 696) or a title hung on row 2 (y 144). *Push* is a construction's loud form. Spend it on an event, of which a deck has one to three.
 

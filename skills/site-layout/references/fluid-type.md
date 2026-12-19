@@ -1,6 +1,6 @@
 # Fluid type and rhythm
-Read this when you need a size the type table in SKILL.md §4 lacks, must judge a `clamp()` against zoom, or are setting vertical space, trimming, measure or wrapping.
-The six roles and their limits live in SKILL.md §4, and their tokens in section 2 of the stylesheet in `assets/page.html`; tracking, case, emphasis and rag in `type-detail.md`. This file is the mechanics.
+Read this when you need a size the type table in method.md §4 lacks, must judge a `clamp()` against zoom, or are setting vertical space, trimming, measure or wrapping.
+The six roles and their limits live in method.md §4, and their tokens in section 2 of the stylesheet in `assets/page.html`; tracking, case, emphasis and rag in `type-detail.md`. This file is the mechanics.
 
 Measured values: Chrome 159, 14 Dec 2026. Derived values are arithmetic from the formulas here.
 

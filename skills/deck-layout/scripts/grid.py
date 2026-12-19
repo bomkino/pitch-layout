@@ -37,7 +37,7 @@ PRESETS = {
 NOTES = {"cinemascope": "2.39:1, film and advertising treatments", "widescreen": "16:9, investor and corporate decks",
          "standard": "4:3", "square": "1:1"}
 
-# The type table on a 1080-high canvas. Keep in step with the type table in SKILL.md and with TYPE in look.mjs.
+# The type table on a 1080-high canvas. Keep in step with the type table in references/method.md and with TYPE in look.mjs.
 # Role: (size, leading) as the starter sets it, then the range of sizes the role allows.
 ROLES = {"label": (24, 32), "caption": (28, 40), "body": (36, 48), "lead": (56, 64), "title": (96, 104)}
 RANGES = {"label": (24, 24), "caption": (28, 28), "body": (36, 40), "lead": (48, 56), "title": (80, 112)}
@@ -368,7 +368,7 @@ def cmd_copyfit(g: Grid, a):
 
 
 def cmd_skeleton(g: Grid, a):
-    """The bare skeleton, as SKILL.md prints it and as assets/deck.html builds on it: an unplaced child lands on
+    """The bare skeleton, as references/method.md prints it and as assets/deck.html builds on it: an unplaced child lands on
     the text field, the role classes carry size and leading, and the sample spans suit the canvas."""
     for p in g.problems():
         print("/* check: " + p + " */")

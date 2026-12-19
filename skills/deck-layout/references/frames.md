@@ -1,7 +1,7 @@
 # Frames, picture grids and plates
 
 Read this when a picture needs a frame in pixels, when a slide holds several pictures, or when a picture does not exist yet and a plate stands in.
-The short frame table and the picture rules are in SKILL.md §6; this file adds every frame's size and fit, the field systems, the named lines and the plate spec.
+The short frame table and the picture rules are in method.md §6; this file adds every frame's size and fit, the field systems, the named lines and the plate spec.
 
 **Reading the tables.** *Bleed side through cN* runs from the left canvas edge to the end of column N: `grid-column: full-start / c N+1`. Mirrored it runs from column 25 − N to the right edge. Insets and modules are columns × rows inside the margins. Fit is the frame's ratio against the format's. Within 3% the crop is invisible. A row marked *crops* loses that share of the picture: use it where the picture may be cropped. `scripts/grid.py frames 3:2` lists every span within 3% of a ratio.
 

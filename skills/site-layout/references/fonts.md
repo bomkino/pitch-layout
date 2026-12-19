@@ -1,6 +1,6 @@
 # Fonts
 Read this when the page loads web fonts: before you link a family or write `@font-face`, and whenever a title changes its line count as fonts arrive or the fonts-blocked pass differs from the normal one.
-Which faces to use is the Voice line's decision (SKILL.md §1). This file gets them on the page and keeps the layout still while they load.
+Which faces to use is the Voice line's decision (method.md §1). This file gets them on the page and keeps the layout still while they load.
 
 ## 0. Get the face on the page
 - **A face that did not load is a hard error.** A named face that falls back is the default the Voice line was written to replace. Name faces you can load: installed on the machine that renders, or an open-licence family.

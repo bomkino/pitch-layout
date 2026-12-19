@@ -1,5 +1,5 @@
 # Bands
-Read this when the band score is written and you are building: each band in SKILL.md §2 has its markup, its measurements and what to watch here.
+Read this when the band score is written and you are building: each band in method.md §2 has its markup, its measurements and what to watch here.
 Nine bands are built in `assets/page.html` (B1, B3, B4, B5, B6, B7, B10, B11, B12): take their CSS from section 8 of its stylesheet. This file adds the CSS for the rest.
 
 Every block here was rendered on top of the starter in Chrome 159 on 14 Dec 2026: no sideways scroll at 320, 390, 768, 1024, 1440, 1920 or 2560, at 844 × 390, at 200% text or under the text-spacing override; nothing clipped. Measurements are CSS px at 1440 unless a width is given. The starter's world (a fencing film: hall dark, strip steel, lamp red, a strip with five ticks) is one invented example; every block takes its colours, faces and constant from your device lines.
@@ -139,7 +139,7 @@ Measured: the text starts on `content-start` (x 277) and the opening mark hangs 
 | Style query | a parent declares a context its children adapt to | `.over-picture { --tone: dark }` then `@container style(--tone: dark) { .caption { color: var(--ink) } }`; fall back to a modifier class |
 
 ## Page pacing
-The score rules live in SKILL.md §2. These are the moves they leave open.
+The score rules live in method.md §2. These are the moves they leave open.
 - **A band is a spread; one screen height is one beat.** Dense, then quiet: follow a board or a reading column with a statement or a frame.
 - **The navigation is the page's own constant:** one row, the same on every page, to the pixel.
 - **Text may run past the foot of its picture.** Equal heights are not a goal: share the top (`start`) or the foot (`end`).

@@ -1,7 +1,7 @@
 # Pacing
 
 Read this when a deck runs past eight slides, when the score will not settle, or when the wall does not read as one film.
-The score and its five rules are in SKILL.md §2; this file adds every construction's beat, what holds and what moves, the film sequence, the counts by length, fixes for a failing score and two sample scores.
+The score and its five rules are in method.md §2; this file adds every construction's beat, what holds and what moves, the film sequence, the counts by length, fixes for a failing score and two sample scores.
 
 ## Beats
 
@@ -68,7 +68,7 @@ Check the score again after every cut or reorder: a removed slide can put two ev
 
 ## Sample scores
 
-Two decks of different shape. Each is the system line, then a line per slide as in SKILL.md §2.
+Two decks of different shape. Each is the system line, then a line per slide as in method.md §2.
 
 **Seven slides, the peak at the open.** An orchard drama on cinemascope. Device: the stencilled end of a fruit crate. It holds a rule at the foot of row 8, where every picture's row-ends sit; the folio counts the harvest week.
 

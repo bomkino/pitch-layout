@@ -1,5 +1,5 @@
 # Page grid
-Read this when you place something the spans in SKILL.md §3 do not cover, move the inner line or the held line, pin a frame, debug the grid, or bring a deck's grid into a page.
+Read this when you place something the spans in method.md §3 do not cover, move the inner line or the held line, pin a frame, debug the grid, or bring a deck's grid into a page.
 The grid itself (reset, tokens, tiers, band base) is sections 1 to 4 of the stylesheet in `assets/page.html`. This file explains it and adds to it; it repeats none of it.
 
 Every figure below was measured on the starter in Chrome 159 on 14 Dec 2026 (CSS px, no scrollbar) unless it says derived.
@@ -15,7 +15,7 @@ The deck canvas is 2576 × 1080 on 24 × 12 with margins 96 / 64 and gutters 16 
 
 - **Another deck grid:** redo this table (px ÷ frame width), then set `--gutter` to the gutter share and `--edge` to (margin − gutter) ÷ width. The outer margin is the edge track plus one gutter: 80 + 16 = 96.
 - **Carry over:** the column count and its halving (24 → 12 → 6); margin : gutter : column; the held line as a share of the frame's height (`--held`); the edges things share; the voice and the grade.
-- **Rebuild:** the 12 rows become the rhythm unit (`fluid-type.md` §4); pixel sizes become roles with `rem` floors (SKILL.md §4); a fixed crop becomes a focal point plus a second crop.
+- **Rebuild:** the 12 rows become the rhythm unit (`fluid-type.md` §4); pixel sizes become roles with `rem` floors (method.md §4); a fixed crop becomes a focal point plus a second crop.
 - **A slide scaled with `vw`** puts a 24 px label at 13 px on a 1440 laptop, and it stays 13 px at 200% zoom (derived). Rebuild the slide as a band.
 
 ## 2. Named lines by tier
@@ -49,7 +49,7 @@ No sideways scroll at 320, 390, 768, 1024, 1440, 1920, 2560. At 1440 the text co
 - **Trap: no margin reset.** A heading's own margin (0.67em on an `h1`: 100 px at Display) adds to every gap, and no measurement in these files holds. The starter zeroes every margin; all space is a gap in `--line`.
 - **Margins are tracks.** A full bleed is `grid-column: full`. Use spans in place of negative margins, `100vw` boxes and wrappers that close and reopen.
 - **Subgrid passes tracks, gaps and names down.** `.band > *` on `content` and `col 11 / full-end` both resolve against the page columns; so do a `dl` and its rows two subgrids deep (B7).
-- **Columns place; a measure cap protects.** `content` is 882 px at 1920, about 110 characters of Body. Reading text keeps its `max-inline-size` (SKILL.md §4).
+- **Columns place; a measure cap protects.** `content` is 882 px at 1920, about 110 characters of Body. Reading text keeps its `max-inline-size` (method.md §4).
 - **Tiers are media queries in `em`**, so a reader with a larger default font drops a tier sooner. Measured with text at 200% in a 1440 window: the page is on 12 columns and the bands are stacked.
 - **Trap: a query container cannot be a subgrid.** `container-type` on a `.band` set its `grid-template-columns` to `none`. Put the subgrid outside and the `.slot` inside. A frame (`.scope`) is a container, so it rebuilds the page's columns from the same two tokens.
 - **Trap: a container cannot query itself.** A rule for `.x` inside `@container x (…)` is ignored while a rule for its child applies. Style the container from a media query, or query from an inner element.

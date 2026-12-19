@@ -5,7 +5,11 @@ Two agent skills that make Claude and Codex lay out pitch decks and pitch websit
 - **`deck-layout`**: slides and decks in any tool. A deck is a poster series for one film: one line held at one height, one grade and one type voice run through every slide, while the picture, its crop and its scale change. A 24 × 12 grid for cinemascope (2576 × 1080) and widescreen (1920 × 1080), a starter deck that places by grid area, a six-role type scale, a frame table for every film and photo ratio, 35 constructions with exact spans (intertitle, lower third, match cut, letterbox, end credits and more), and a look-and-fix pass with a critic brief for a second pair of eyes.
 - **`site-layout`**: pitch websites. The same method for a scroll: a 6 / 12 / 24-column editorial CSS grid whose margins are tracks (so a full bleed is a span), zoom-safe fluid type with a Hero role, cinematic bands with their phone states, a starter page, and a width sweep from 320 to 1920 px with text at 200%, text spacing, fonts blocked and motion off.
 
-Both skills work in four steps:
+## Choose the scope
+
+Version 1.1 separates a quick correction, a read-only critique and a full design. A correction uses the relevant reference and a render of the affected area. A critique uses the supplied images. A new design loads the full method from `references/method.md`. The comparison below describes earlier versions. It did not test this routing change.
+
+For a full design, both skills work in four steps:
 
 1. **Device.** One thing, measure or rule from the subject's own world, chosen from three candidates. It sets the line every slide or band holds, what the folio counts, and how every picture is cropped.
 2. **Score.** One line a slide or band, before building: job, construction, beat, ground, the device's value. Most slides are quiet; one to three events land because their neighbours are.

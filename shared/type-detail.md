@@ -1,7 +1,7 @@
 # Type detail
 
 Read this when a slide or page is laid out and the type needs finishing, or when it carries a number: tracking, kerning, case, emphasis, figures and what they claim, pairing, punctuation, other scripts.
-Sizes, leadings and measures live in the type section of SKILL.md; this file covers what happens inside those sizes.
+Sizes, leadings and measures live in the type section of method.md; this file covers what happens inside those sizes.
 
 ## Spacing letters
 

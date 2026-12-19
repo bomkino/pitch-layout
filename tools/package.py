@@ -66,10 +66,10 @@ def demote(text, by):
 def inline_references(body, src):
     """SKILL.md with every reference appended. Each reference becomes one section, headed by its file name so the
     body's pointers (`references/type.md`) still lead somewhere; a reference's own `§4` means that section's part 4,
-    and `SKILL.md §4` still means the numbered sections above."""
+    and `method.md §4` still means the numbered sections in references/method.md."""
     parts = [body.rstrip(), "\n\n---\n\n## Bundled references\n\n"
              "Every `references/…` pointer above leads to the section of that name below. Inside a section, "
-             "`§n` is that section's own part n; `SKILL.md §n` is a numbered section above."]
+             "`§n` is that section's own part n; `method.md §n` points into references/method.md."]
     for ref in sorted((src / "references").glob("*.md")):
         if ref.name == "house.example.md":
             continue
